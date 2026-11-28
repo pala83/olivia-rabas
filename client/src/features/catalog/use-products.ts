@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { listProducts } from "./catalog.api";
 import type { Product } from "./catalog.types";
 
@@ -7,12 +7,13 @@ type ProductsState =
 	| { status: "error"; message: string }
 	| { status: "ready"; products: Product[] };
 
-/** Loads the product catalog once. */
-export const useProducts = (): ProductsState => {
+/** Carga el catálogo y permite recargarlo (el admin lo hace tras cada cambio). */
+export const useProducts = (): ProductsState & { reload: () => void } => {
 	const [state, setState] = useState<ProductsState>({ status: "loading" });
 
-	useEffect(() => {
+	const load = useCallback(() => {
 		let active = true;
+		setState({ status: "loading" });
 		listProducts()
 			.then((products) => {
 				if (active) setState({ status: "ready", products });
@@ -25,5 +26,7 @@ export const useProducts = (): ProductsState => {
 		};
 	}, []);
 
-	return state;
+	useEffect(load, [load]);
+
+	return { ...state, reload: load };
 };

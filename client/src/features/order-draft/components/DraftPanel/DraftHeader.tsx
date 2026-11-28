@@ -13,13 +13,13 @@ export function DraftHeader() {
 				Nueva comanda
 			</h2>
 			<div className="flex flex-col gap-2">
-				<Label htmlFor="kds-mesa">Mesa o cliente</Label>
+				<Label htmlFor="kds-cliente">Cliente</Label>
 				<Input
-					id="kds-mesa"
+					id="kds-cliente"
 					value={customer}
 					maxLength={MAX_CUSTOMER}
 					autoComplete="off"
-					placeholder="Ej.: Mesa 5"
+					placeholder="Ej.: Juan Pérez"
 					onChange={(event) => setCustomer(event.target.value)}
 					className="h-9 border-input bg-card shadow-xs"
 				/>

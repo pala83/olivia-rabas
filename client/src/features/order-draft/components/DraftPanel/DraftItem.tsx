@@ -1,4 +1,5 @@
 import { SaltTag } from "@/components/SaltTag";
+import { formatPrice } from "@/features/catalog/price";
 import {
 	productArt,
 	productArtBackground,
@@ -43,12 +44,16 @@ export function DraftItem({ line }: { line: DraftLine }) {
 				) : (
 					<SaltTag withSalt={line.withSalt === true} />
 				)}
+				<span className="font-mono text-xs font-semibold text-foreground">
+					{formatPrice(line.priceCents * line.quantity)}
+					{line.quantity > 1 && (
+						<span className="ml-1 text-muted-foreground">
+							({line.quantity} × {formatPrice(line.priceCents)})
+						</span>
+					)}
+				</span>
 			</span>
-			<QuantityStepper
-				lineKey={line.key}
-				quantity={line.quantity}
-				label={label}
-			/>
+			<QuantityStepper quantity={line.quantity} label={label} />
 		</li>
 	);
 }

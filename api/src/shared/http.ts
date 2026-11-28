@@ -1,7 +1,13 @@
 import { NotFoundError, ValidationError } from "./types/shared.errors.ts";
 
+export const corsHeaders = {
+	"Access-Control-Allow-Origin": "*", // Permite peticiones desde Vite en desarrollo
+	"Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
+	"Access-Control-Allow-Headers": "Content-Type",
+};
+
 export const json = (data: unknown, status = 200): Response =>
-	Response.json(data, { status });
+	Response.json(data, { status, headers: corsHeaders });
 
 export const withErrorHandling =
 	<Args extends unknown[]>(handler: (...args: Args) => Promise<Response>) =>

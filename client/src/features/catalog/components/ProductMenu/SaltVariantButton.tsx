@@ -1,3 +1,4 @@
+import { Minus, Plus } from "lucide-react";
 import { NoSaltIcon } from "@/components/icons/NoSaltIcon";
 import { SaltIcon } from "@/components/icons/SaltIcon";
 import { Button } from "@/components/ui/button";
@@ -16,8 +17,9 @@ export function SaltVariantButton({
 	product,
 	withSalt,
 }: SaltVariantButtonProps) {
-	const { add, quantityOf } = useOrderDraftContext();
-	const quantity = quantityOf(lineKey(product.id, withSalt));
+	const { add, decrement, quantityOf } = useOrderDraftContext();
+	const key = lineKey(product.id, withSalt);
+	const quantity = quantityOf(key);
 	const label = withSalt ? "Con sal" : "Sin sal";
 	const Icon = withSalt ? SaltIcon : NoSaltIcon;
 
@@ -35,12 +37,36 @@ export function SaltVariantButton({
 			<Icon />
 			{label}
 			{quantity > 0 && (
-				<span
-					key={quantity}
-					aria-hidden="true"
-					className="inline-flex min-w-5 animate-[kds-pop_0.3s_ease-out] items-center justify-center rounded-md bg-foreground px-1.5 font-mono text-xs leading-[18px] font-semibold text-[#FFF8EE]"
-				>
-					{quantity}
+				<span className="ml-1 flex items-center gap-1">
+					<button
+						type="button"
+						aria-label={`Quitar uno: ${product.name} ${label.toLowerCase()}`}
+						onClick={(event) => {
+							event.stopPropagation();
+							decrement(key);
+						}}
+						className="flex size-6 items-center justify-center rounded-md border border-border bg-card"
+					>
+						<Minus className="size-3" strokeWidth={2.4} />
+					</button>
+					<span
+						key={quantity}
+						aria-hidden="true"
+						className="inline-flex min-w-5 animate-[kds-pop_0.3s_ease-out] items-center justify-center rounded-md bg-foreground px-1.5 font-mono text-xs leading-[18px] font-semibold text-[#FFF8EE]"
+					>
+						{quantity}
+					</span>
+					<button
+						type="button"
+						aria-label={`Sumar uno: ${product.name} ${label.toLowerCase()}`}
+						onClick={(event) => {
+							event.stopPropagation();
+							add(product, withSalt);
+						}}
+						className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground"
+					>
+						<Plus className="size-3" strokeWidth={2.4} />
+					</button>
 				</span>
 			)}
 		</Button>
