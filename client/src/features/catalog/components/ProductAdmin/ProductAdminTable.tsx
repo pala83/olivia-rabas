@@ -18,8 +18,8 @@ export function ProductAdminTable({ products, onEdit, onDeleted }: Props) {
 	};
 
 	return (
-		<div className="overflow-hidden rounded-xl border border-border bg-card">
-			<table className="w-full text-sm">
+		<div className="overflow-x-auto rounded-xl border border-border bg-card">
+			<table className="w-full min-w-[500px] text-sm">
 				<thead className="bg-muted/60 text-left">
 					<tr>
 						<th className="px-3 py-2 font-medium">Producto</th>

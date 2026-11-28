@@ -30,6 +30,7 @@ export default defineConfig({
 	server: {
 		// The API runs on its own port; the browser only talks to Vite.
 		proxy: {
+			"/uploads": API_TARGET,
 			"/api": {
 				target: API_TARGET,
 				changeOrigin: true,

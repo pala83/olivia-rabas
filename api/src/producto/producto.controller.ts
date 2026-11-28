@@ -30,24 +30,12 @@ export const productoController = (db: Database) => {
 		"/api/products/:id/image": {
 			OPTIONS: () => new Response(null, { headers: corsHeaders }),
 			POST: withErrorHandling(async (request: Bun.BunRequest<"/api/products/:id/image">) => {
-				try {
-					console.log("Content-Type:", request.headers.get("content-type"));
-					const contentType = request.headers.get("content-type") ?? "";
-				const boundaryMatch = contentType.match(/boundary=(?:"([^"]+)"|([^;]+))/);
-				if (!boundaryMatch) throw new InvalidProductImageError("Falta el boundary de multipart");
-				if (!request.body) throw new InvalidProductImageError("Falta el cuerpo de la petición");
-				
-				// Bun recomienda usar readableStreamToFormData en lugar de request.formData()
-				const form = await Bun.readableStreamToFormData(request.body, boundaryMatch[1] || boundaryMatch[2]);
+				const form = await request.formData();
 				const file = form.get("image");
 				if (!(file instanceof File)) throw new InvalidProductImageError("Falta el archivo 'image'");
 				if (file.size > MAX_IMAGE_BYTES) throw new InvalidProductImageError("La imagen supera 5 MB");
 				if (!ALLOWED_MIME.includes(file.type)) throw new InvalidProductImageError("Formato de imagen no permitido");
-					return json(await service.setImage(request.params.id, file));
-				} catch (error) {
-					console.error("Error en subida de imagen:", error);
-					throw error;
-				}
+				return json(await service.setImage(request.params.id, file));
 			}),
 		},
 	};
