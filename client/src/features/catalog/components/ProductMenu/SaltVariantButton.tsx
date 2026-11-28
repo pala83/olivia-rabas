@@ -1,7 +1,7 @@
 import { Minus, Plus } from "lucide-react";
 import { NoSaltIcon } from "@/components/icons/NoSaltIcon";
 import { SaltIcon } from "@/components/icons/SaltIcon";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { useOrderDraftContext } from "@/contexts/order-draft/use-order-draft-context";
 import { lineKey } from "@/features/order-draft/use-order-draft";
 import { cn } from "@/lib/utils";
@@ -24,13 +24,20 @@ export function SaltVariantButton({
 	const Icon = withSalt ? SaltIcon : NoSaltIcon;
 
 	return (
-		<Button
-			variant="outline"
-			size="lg"
+		<div
+			role="button"
+			tabIndex={0}
 			aria-label={`Sumar ${product.name} ${label.toLowerCase()}. En la comanda: ${quantity}`}
 			onClick={() => add(product, withSalt)}
+			onKeyDown={(e) => {
+				if (e.key === "Enter" || e.key === " ") {
+					e.preventDefault();
+					add(product, withSalt);
+				}
+			}}
 			className={cn(
-				"min-w-0 flex-1 px-3",
+				buttonVariants({ variant: "outline", size: "lg" }),
+				"min-w-0 flex-1 cursor-pointer select-none px-3",
 				quantity > 0 && "border-primary bg-[#FFF4D6]",
 			)}
 		>
@@ -69,6 +76,6 @@ export function SaltVariantButton({
 					</button>
 				</span>
 			)}
-		</Button>
+		</div>
 	);
 }

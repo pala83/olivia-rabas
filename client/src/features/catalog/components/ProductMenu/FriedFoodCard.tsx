@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { useOrderDraftContext } from "@/contexts/order-draft/use-order-draft-context";
 import { formatPrice } from "@/features/catalog/price";
+import { cn } from "@/lib/utils";
 import type { Product } from "../../catalog.types";
 import { productArt } from "../../product-art";
 import { OilBubbles } from "./OilBubbles";
@@ -26,7 +27,12 @@ export function FriedFoodCard({ product }: { product: Product }) {
 						alt=""
 						width={164}
 						height={164}
-						className="relative mb-1.5 block size-41 drop-shadow-[0_6px_8px_rgb(43_27_16/0.28)]"
+						className={cn(
+							"relative mb-1.5 block drop-shadow-[0_6px_8px_rgb(43_27_16/0.28)]",
+							product.imageUrl
+								? "size-36 rounded-2xl border-4 border-card object-cover shadow-md"
+								: "size-41",
+						)}
 					/>
 				)}
 				{inOrder > 0 && (

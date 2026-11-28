@@ -18,6 +18,8 @@ export type DraftLine = {
 	quantity: number;
 	/** Precio unitario en centavos al momento de agregar. */
 	priceCents: number;
+	/** Imagen subida o null para usar el SVG por defecto. */
+	imageUrl: string | null;
 };
 
 export const lineKey = (productId: number, withSalt: boolean | null) =>
@@ -73,6 +75,7 @@ export const useOrderDraft = (onSent: (order: Order) => void) => {
 							containsAlcohol: product.containsAlcohol,
 							quantity: 1,
 							priceCents: product.priceCents,
+							imageUrl: product.imageUrl,
 						},
 					],
 		);

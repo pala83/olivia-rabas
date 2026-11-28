@@ -15,12 +15,19 @@ export function DrinkTile({ product }: { product: Product }) {
 	const loaded = quantity > 0;
 
 	return (
-		<button
-			type="button"
+		<div
+			role="button"
+			tabIndex={0}
 			aria-label={`Sumar ${product.name}. En la comanda: ${quantity}`}
 			onClick={() => add(product, null)}
+			onKeyDown={(e) => {
+				if (e.key === "Enter" || e.key === " ") {
+					e.preventDefault();
+					add(product, null);
+				}
+			}}
 			className={cn(
-				"lift relative flex min-h-20 min-w-0 cursor-pointer items-center gap-3 rounded-xl border p-3 text-left text-foreground active:scale-97",
+				"lift relative flex min-h-20 min-w-0 cursor-pointer select-none items-center gap-3 rounded-xl border p-3 text-left text-foreground active:scale-97",
 				loaded
 					? "border-primary bg-[#FFF4D6] shadow-[0_0_0_3px_rgb(242_165_26/0.35)]"
 					: "border-border bg-card shadow-sm",
@@ -29,8 +36,8 @@ export function DrinkTile({ product }: { product: Product }) {
 			<span
 				aria-hidden="true"
 				className={cn(
-					"flex size-14 flex-none items-center justify-center rounded-[10px]",
-					productArtBackground(true, product.containsAlcohol),
+					"flex size-14 flex-none items-center justify-center overflow-hidden rounded-[10px]",
+					!product.imageUrl && productArtBackground(true, product.containsAlcohol),
 				)}
 			>
 				{art && (
@@ -39,7 +46,12 @@ export function DrinkTile({ product }: { product: Product }) {
 						alt=""
 						width={48}
 						height={48}
-						className="block size-12"
+						className={cn(
+							"block",
+							product.imageUrl
+								? "size-full object-cover"
+								: "size-12",
+						)}
 					/>
 				)}
 			</span>
@@ -91,6 +103,6 @@ export function DrinkTile({ product }: { product: Product }) {
 					{quantity}
 				</span>
 			)}
-		</button>
+		</div>
 	);
 }

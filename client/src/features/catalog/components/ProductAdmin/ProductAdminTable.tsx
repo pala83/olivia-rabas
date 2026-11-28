@@ -42,7 +42,7 @@ export function ProductAdminTable({ products, onEdit, onDeleted }: Props) {
 									<img
 										src={product.imageUrl}
 										alt=""
-										className="size-8 rounded object-cover"
+										className="size-8 rounded object-cover border border-border"
 									/>
 								) : (
 									<span className="text-muted-foreground">SVG por defecto</span>

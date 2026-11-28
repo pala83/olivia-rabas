@@ -45,7 +45,7 @@ export default defineConfig({
 					});
 				},
 			},
-			"/ws": { target: API_TARGET, ws: true },
+			"/ws": { target: API_TARGET, ws: true, changeOrigin: true },
 		},
 	},
 });

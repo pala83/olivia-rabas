@@ -11,7 +11,7 @@ import { QuantityStepper } from "./QuantityStepper";
 /** One loaded product: thumbnail, name, salt or alcohol, and − / + . */
 export function DraftItem({ line }: { line: DraftLine }) {
 	const isDrink = line.withSalt === null;
-	const art = productArt(line.name);
+	const art = line.imageUrl ?? productArt(line.name);
 	const label = isDrink
 		? line.name
 		: `${line.name} ${line.withSalt ? "con sal" : "sin sal"}`;
@@ -22,7 +22,7 @@ export function DraftItem({ line }: { line: DraftLine }) {
 				aria-hidden="true"
 				className={cn(
 					"flex size-10 flex-none items-center justify-center overflow-hidden rounded-md",
-					productArtBackground(isDrink, line.containsAlcohol),
+					!line.imageUrl && productArtBackground(isDrink, line.containsAlcohol),
 				)}
 			>
 				{art && (
@@ -31,7 +31,12 @@ export function DraftItem({ line }: { line: DraftLine }) {
 						alt=""
 						width={34}
 						height={34}
-						className="block size-[34px]"
+						className={cn(
+							"block",
+							line.imageUrl
+								? "size-full object-cover"
+								: "size-[34px]",
+						)}
 					/>
 				)}
 			</span>
