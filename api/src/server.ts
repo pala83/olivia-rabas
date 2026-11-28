@@ -8,7 +8,7 @@ import { itemComandaController } from "./item-comanda/item-comanda.controller.ts
 import { createItemComandaService } from "./item-comanda/item-comanda.service.ts";
 import { productoController } from "./producto/producto.controller.ts";
 import { OrderEventPublisher } from "./realtime/order-events.ts";
-import { json } from "./shared/http.ts";
+import { corsHeaders, json } from "./shared/http.ts";
 
 export type ServerOptions = {
 	database: DatabaseConfig;
@@ -43,8 +43,14 @@ export const createServer = async ({
 			...itemComandaController(itemComandaService),
 		},
 		fetch(request, server) {
-			if (new URL(request.url).pathname === "/ws" && server.upgrade(request)) {
+			const pathname = new URL(request.url).pathname;
+			if (pathname === "/ws" && server.upgrade(request)) {
 				return undefined;
+			}
+			// Imágenes de productos subidas desde el admin.
+			if (pathname.startsWith("/uploads/")) {
+				const file = Bun.file(`./data${pathname}`);
+				if (file.size > 0) return new Response(file, { headers: corsHeaders });
 			}
 			return json({ error: "Not found" }, 404);
 		},

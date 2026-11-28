@@ -30,8 +30,22 @@ export default defineConfig({
 	server: {
 		// The API runs on its own port; the browser only talks to Vite.
 		proxy: {
-			"/api": API_TARGET,
-			"/ws": { target: API_TARGET, ws: true },
+			"/uploads": API_TARGET,
+			"/api": {
+				target: API_TARGET,
+				changeOrigin: true,
+				// Vite transmite el cuerpo; si la API cierra antes, lanza ECONNRESET.
+				// Lo atajamos para que no tire 502 opaco y podamos ver el error real.
+				configure: (proxy) => {
+					proxy.on("error", (err, _req, res) => {
+						if (res && "writeHead" in res && !res.headersSent) {
+							res.writeHead(500, { "Content-Type": "application/json" });
+							res.end(JSON.stringify({ error: err.message || "Error en proxy de subida" }));
+						}
+					});
+				},
+			},
+			"/ws": { target: API_TARGET, ws: true, changeOrigin: true },
 		},
 	},
 });

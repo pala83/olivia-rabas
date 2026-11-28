@@ -23,7 +23,7 @@ export function ReceptionLayout({
 	kitchen,
 }: ReceptionLayoutProps) {
 	return (
-		<div className="tx-papel flex h-dvh flex-col overflow-hidden">
+		<div className="tx-papel flex min-h-dvh flex-col md:h-dvh md:overflow-hidden">
 			<AppHeader
 				actions={
 					<>
@@ -33,19 +33,19 @@ export function ReceptionLayout({
 				}
 			/>
 			<OrdersErrorAlert />
-			<div className="flex min-h-0 flex-1">
+			<div className="flex flex-1 flex-col md:min-h-0 md:flex-row">
 				<aside
 					aria-label="Armar comanda"
-					className="tx-kraft flex min-h-0 w-80 flex-none flex-col gap-2 overflow-hidden border-r border-sidebar-border p-2"
+					className="tx-kraft flex min-h-0 w-full flex-none flex-col gap-2 overflow-hidden border-b border-sidebar-border p-2 md:w-80 md:border-b-0 md:border-r"
 				>
 					{draft}
 				</aside>
-				<main className="flex min-h-0 min-w-0 flex-1 flex-col gap-8 overflow-y-auto p-6">
+				<main className="flex min-h-0 min-w-0 flex-1 flex-col gap-8 p-4 md:overflow-y-auto md:p-6">
 					{menu}
 				</main>
 				<aside
 					aria-label="Comandas en cocina"
-					className="tx-acero flex min-h-0 w-80 flex-none flex-col gap-3 overflow-hidden border-l border-[#A8AFB6] p-4"
+					className="tx-acero flex min-h-0 w-full flex-none flex-col gap-3 overflow-hidden border-t border-[#A8AFB6] p-4 md:w-80 md:border-t-0 md:border-l"
 				>
 					{kitchen}
 				</aside>

@@ -1,14 +1,16 @@
 import { Card } from "@/components/ui/card";
 import { useOrderDraftContext } from "@/contexts/order-draft/use-order-draft-context";
+import { formatPrice } from "@/features/catalog/price";
+import { cn } from "@/lib/utils";
 import type { Product } from "../../catalog.types";
 import { productArt } from "../../product-art";
 import { OilBubbles } from "./OilBubbles";
 import { SaltVariantButton } from "./SaltVariantButton";
 
-/** Fried product: illustration over hot oil, then "Con sal" / "Sin sal". */
+/** Fried product: illustration over hot oil, price, then "Con sal" / "Sin sal" with −/+. */
 export function FriedFoodCard({ product }: { product: Product }) {
 	const { quantityOfProduct } = useOrderDraftContext();
-	const art = productArt(product.name);
+	const art = product.imageUrl ?? productArt(product.name);
 	const inOrder = quantityOfProduct(product.id);
 
 	return (
@@ -25,7 +27,12 @@ export function FriedFoodCard({ product }: { product: Product }) {
 						alt=""
 						width={164}
 						height={164}
-						className="relative mb-1.5 block size-41 drop-shadow-[0_6px_8px_rgb(43_27_16/0.28)]"
+						className={cn(
+							"relative mb-1.5 block drop-shadow-[0_6px_8px_rgb(43_27_16/0.28)]",
+							product.imageUrl
+								? "size-36 rounded-2xl border-4 border-card object-cover shadow-md"
+								: "size-41",
+						)}
 					/>
 				)}
 				{inOrder > 0 && (
@@ -41,7 +48,9 @@ export function FriedFoodCard({ product }: { product: Product }) {
 				<h3 className="m-0 font-serif text-[28px] leading-7.5 tracking-[0.01em]">
 					{product.name}
 				</h3>
-				<p className="m-0 text-sm text-muted-foreground">Porción</p>
+				<p className="m-0 text-sm text-muted-foreground">
+					Porción · <span className="font-mono text-foreground">{formatPrice(product.priceCents)}</span>
+				</p>
 			</div>
 			<div className="flex gap-2 px-6">
 				<SaltVariantButton product={product} withSalt />

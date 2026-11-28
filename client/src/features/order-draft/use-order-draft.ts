@@ -16,6 +16,10 @@ export type DraftLine = {
 	withSalt: boolean | null;
 	containsAlcohol: boolean | null;
 	quantity: number;
+	/** Precio unitario en centavos al momento de agregar. */
+	priceCents: number;
+	/** Imagen subida o null para usar el SVG por defecto. */
+	imageUrl: string | null;
 };
 
 export const lineKey = (productId: number, withSalt: boolean | null) =>
@@ -37,6 +41,11 @@ export const useOrderDraft = (onSent: (order: Order) => void) => {
 	const [lastSentId, setLastSentId] = useState<number | null>(null);
 
 	const total = lines.reduce((sum, line) => sum + line.quantity, 0);
+	/** Total en centavos: suma de (precio unitario × cantidad). */
+	const totalCents = lines.reduce(
+		(sum, line) => sum + line.priceCents * line.quantity,
+		0,
+	);
 	const food = lines.filter(isFood);
 	const drinks = lines.filter((line) => !isFood(line));
 
@@ -65,6 +74,8 @@ export const useOrderDraft = (onSent: (order: Order) => void) => {
 							withSalt,
 							containsAlcohol: product.containsAlcohol,
 							quantity: 1,
+							priceCents: product.priceCents,
+							imageUrl: product.imageUrl,
 						},
 					],
 		);
@@ -133,6 +144,7 @@ export const useOrderDraft = (onSent: (order: Order) => void) => {
 		food,
 		drinks,
 		total,
+		totalCents,
 		quantityOf,
 		quantityOfProduct,
 		add,

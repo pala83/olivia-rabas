@@ -16,9 +16,16 @@ export const requestJson = async <T>(
 	path: string,
 	init?: RequestInit,
 ): Promise<T> => {
+	// Si el body es FormData, NO seteamos Content-Type para que el navegador
+	// agregue el boundary automáticamente.
+	const isFormData = init?.body instanceof FormData;
+	const headers = isFormData
+		? init?.headers
+		: { "Content-Type": "application/json", ...init?.headers };
+
 	const response = await fetch(path, {
 		...init,
-		headers: { "Content-Type": "application/json", ...init?.headers },
+		headers,
 	});
 	const body: unknown = await response.json().catch(() => null);
 	if (!response.ok) {

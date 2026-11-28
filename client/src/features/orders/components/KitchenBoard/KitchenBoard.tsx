@@ -51,7 +51,7 @@ export function KitchenBoard() {
 	};
 
 	return (
-		<div className="flex min-h-0 flex-1 flex-col gap-5 p-6">
+		<div className="flex min-h-0 flex-1 flex-col gap-5 p-3 md:p-6">
 			<BoardHeader />
 			<div
 				ref={scrollerRef}
