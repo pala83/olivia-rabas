@@ -7,8 +7,8 @@ export type Product = {
 	category: ProductCategory;
 	containsAlcohol: boolean | null;
 	brand: string | null;
-	/** Precio en centavos (entero). */
-	priceCents: number;
+	/** Precio en pesos (entero). */
+	price: number;
 	/** Ruta pública `/uploads/...` o null (usar ilustración SVG). */
 	imageUrl: string | null;
 };

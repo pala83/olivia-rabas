@@ -2,7 +2,6 @@ import { comandaController } from "./comanda/comanda.controller.ts";
 import { createComandaService } from "./comanda/comanda.service.ts";
 import type { DatabaseConfig } from "./config/database.config.ts";
 import { createDatabase } from "./db/client.ts";
-import { seedDatabase } from "./db/seed.ts";
 import { itemComandaController } from "./item-comanda/item-comanda.controller.ts";
 import { createItemComandaService } from "./item-comanda/item-comanda.service.ts";
 import { productoController } from "./producto/producto.controller.ts";
@@ -21,7 +20,6 @@ export const createServer = async ({
 	port,
 }: ServerOptions) => {
 	const db = createDatabase(database);
-	await seedDatabase(db);
 
 	const events = new OrderEventPublisher();
 	const comandaService = createComandaService({ db, events });

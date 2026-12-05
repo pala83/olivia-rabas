@@ -2,7 +2,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { deleteProduct } from "../../catalog.api";
 import type { Product } from "../../catalog.types";
-import { formatPrice } from "../../price";
+import { formatPrice } from "@/lib/utils";
 
 type Props = {
 	products: Product[];
@@ -36,7 +36,7 @@ export function ProductAdminTable({ products, onEdit, onDeleted }: Props) {
 							<td className="px-3 py-2">
 								{product.category === "FOOD" ? "Comida" : "Bebida"}
 							</td>
-							<td className="px-3 py-2 font-mono">{formatPrice(product.priceCents)}</td>
+							<td className="px-3 py-2 font-mono">{formatPrice(product.price)}</td>
 							<td className="px-3 py-2">
 								{product.imageUrl ? (
 									<img

@@ -1,7 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { useOrderDraftContext } from "@/contexts/order-draft/use-order-draft-context";
-import { formatPrice } from "@/features/catalog/price";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import type { Product } from "../../catalog.types";
 import { productArt } from "../../product-art";
 import { OilBubbles } from "./OilBubbles";
@@ -49,7 +48,7 @@ export function FriedFoodCard({ product }: { product: Product }) {
 					{product.name}
 				</h3>
 				<p className="m-0 text-sm text-muted-foreground">
-					Porción · <span className="font-mono text-foreground">{formatPrice(product.priceCents)}</span>
+					Porción · <span className="font-mono text-foreground">{formatPrice(product.price)}</span>
 				</p>
 			</div>
 			<div className="flex gap-2 px-6">

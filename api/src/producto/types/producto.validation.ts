@@ -2,10 +2,10 @@ import { z } from "zod";
 import { idSchema } from "../../shared/types/shared.validation.ts";
 import { PRODUCT_CATEGORIES } from "../producto.schema.ts";
 
-const priceCentsSchema = z
-	.number({ error: "priceCents debe ser un número entero de centavos" })
-	.int({ error: "priceCents debe ser un entero (centavos)" })
-	.nonnegative({ error: "priceCents no puede ser negativo" });
+const priceSchema = z
+	.number({ error: "El precio debe ser un número entero" })
+	.int({ error: "El precio debe ser un entero (pesos)" })
+	.nonnegative({ error: "El precio no puede ser negativo" });
 
 export const productIdSchema = idSchema;
 
@@ -19,7 +19,7 @@ export const createProductSchema = z.object({
 	category: z.enum(PRODUCT_CATEGORIES, {
 		error: `category debe ser ${PRODUCT_CATEGORIES.join(" o ")}`,
 	}),
-	priceCents: priceCentsSchema,
+	price: priceSchema,
 	containsAlcohol: z.boolean().nullish().transform((v) => v ?? null),
 	brand: z
 		.string({ error: "La marca debe ser texto" })

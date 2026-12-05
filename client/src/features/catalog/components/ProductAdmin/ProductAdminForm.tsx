@@ -8,7 +8,7 @@ import {
 	uploadProductImage,
 } from "../../catalog.api";
 import type { Product } from "../../catalog.types";
-import { formatPrice } from "../../price";
+import { formatPrice } from "@/lib/utils";
 
 type Props = {
 	product: Product | null;
@@ -22,7 +22,7 @@ export function ProductAdminForm({ product, onDone, onCancel }: Props) {
 		product?.category ?? "FOOD",
 	);
 	const [price, setPrice] = useState(
-		product ? (product.priceCents / 100).toFixed(2) : "",
+		product ? String(product.price) : "",
 	);
 	const [containsAlcohol, setContainsAlcohol] = useState(
 		product?.containsAlcohol === true,
@@ -44,14 +44,14 @@ export function ProductAdminForm({ product, onDone, onCancel }: Props) {
 		setError("");
 		setSaving(true);
 		try {
-			const priceCents = Math.round(Number.parseFloat(price.replace(",", ".")) * 100);
-			if (!Number.isFinite(priceCents) || priceCents < 0) {
+			const parsedPrice = Number.parseInt(price, 10);
+			if (!Number.isFinite(parsedPrice) || parsedPrice < 0) {
 				throw new Error("Precio inválido");
 			}
 			const input = {
 				name: name.trim(),
 				category,
-				priceCents,
+				price: parsedPrice,
 				containsAlcohol: category === "DRINK" ? containsAlcohol : null,
 				brand: category === "DRINK" ? brand.trim() || null : null,
 			};

@@ -1,8 +1,7 @@
 import { Minus, Plus } from "lucide-react";
 import { useOrderDraftContext } from "@/contexts/order-draft/use-order-draft-context";
-import { formatPrice } from "@/features/catalog/price";
 import { lineKey } from "@/features/order-draft/use-order-draft";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import type { Product } from "../../catalog.types";
 import { productArt, productArtBackground } from "../../product-art";
 
@@ -58,7 +57,7 @@ export function DrinkTile({ product }: { product: Product }) {
 			<span className="flex min-w-0 flex-auto flex-col items-start">
 				<span className="text-base leading-5 font-semibold">{product.name}</span>
 				<span className="font-mono text-sm text-muted-foreground">
-					{formatPrice(product.priceCents)}
+					{formatPrice(product.price)}
 				</span>
 			</span>
 			{loaded ? (

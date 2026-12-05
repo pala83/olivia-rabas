@@ -8,18 +8,16 @@ export const MAX_NOTE = 80;
 /** Name the design sends when the receptionist leaves "Mesa o cliente" empty. */
 const NO_TABLE = "Sin mesa";
 
-export type DraftLine = {
+// Heredamos los campos del producto para no duplicar definiciones
+export type DraftLine = Pick<
+	Product,
+	"name" | "price" | "imageUrl" | "containsAlcohol"
+> & {
 	key: string;
 	productId: number;
-	name: string;
 	/** true/false for FOOD, null for DRINK. */
 	withSalt: boolean | null;
-	containsAlcohol: boolean | null;
 	quantity: number;
-	/** Precio unitario en centavos al momento de agregar. */
-	priceCents: number;
-	/** Imagen subida o null para usar el SVG por defecto. */
-	imageUrl: string | null;
 };
 
 export const lineKey = (productId: number, withSalt: boolean | null) =>
@@ -42,8 +40,8 @@ export const useOrderDraft = (onSent: (order: Order) => void) => {
 
 	const total = lines.reduce((sum, line) => sum + line.quantity, 0);
 	/** Total en centavos: suma de (precio unitario × cantidad). */
-	const totalCents = lines.reduce(
-		(sum, line) => sum + line.priceCents * line.quantity,
+	const totalPrice = lines.reduce(
+		(sum, line) => sum + line.price * line.quantity,
 		0,
 	);
 	const food = lines.filter(isFood);
@@ -74,7 +72,7 @@ export const useOrderDraft = (onSent: (order: Order) => void) => {
 							withSalt,
 							containsAlcohol: product.containsAlcohol,
 							quantity: 1,
-							priceCents: product.priceCents,
+							price: product.price,
 							imageUrl: product.imageUrl,
 						},
 					],
@@ -144,7 +142,7 @@ export const useOrderDraft = (onSent: (order: Order) => void) => {
 		food,
 		drinks,
 		total,
-		totalCents,
+		totalPrice,
 		quantityOf,
 		quantityOfProduct,
 		add,

@@ -12,8 +12,8 @@ export const producto = sqliteTable("PRODUCTO", {
 	containsAlcohol: integer("contains_alcohol", { mode: "boolean" }),
 	/** Set only for DRINK products; null for FOOD. */
 	brand: text(),
-	/** Precio en centavos (entero). Evita errores de redondeo de float en SQLite. */
-	priceCents: integer("price_cents").notNull().default(0),
+	/** Precio en pesos (entero). */
+	price: integer("price").notNull().default(0),
 	/** Ruta pública de la imagen subida (`/uploads/...`); null = usar la ilustración SVG por defecto. */
 	imageUrl: text("image_url"),
 });

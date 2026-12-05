@@ -6,4 +6,3 @@ node_modules
 *.md
 *.pdf
 !README.md
-.vercel

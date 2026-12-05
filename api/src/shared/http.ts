@@ -1,7 +1,11 @@
 import { NotFoundError, ValidationError } from "./types/shared.errors.ts";
 
-export const corsHeaders = {
-	"Access-Control-Allow-Origin": "*", // Permite peticiones desde Vite en desarrollo
+const allowedOrigin =
+	Bun.env.CORS_ORIGIN ??
+	(Bun.env.NODE_ENV === "production" ? "" : "*");
+
+export const corsHeaders: Record<string, string> = {
+	...(allowedOrigin ? { "Access-Control-Allow-Origin": allowedOrigin } : {}),
 	"Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
 	"Access-Control-Allow-Headers": "Content-Type",
 };

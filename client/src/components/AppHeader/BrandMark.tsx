@@ -15,9 +15,6 @@ export function BrandMark() {
 				Rabas Tandil
 			</h1>
 			<span aria-hidden="true" className="h-6 w-px bg-[#FFF8EE]/30" />
-			<span className="text-sm text-[#E9D9BF]">
-				
-			</span>
 		</div>
 	);
 }
